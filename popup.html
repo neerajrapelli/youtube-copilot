@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Copilot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <div class="title-row">
+        <h1 class="title">YouTube Copilot</h1>
+        <button id="refreshButton" class="refresh-button" type="button" title="Refresh analysis">
+          ↻
+        </button>
+      </div>
+      <p id="statusText" class="status">Analyzing this video...</p>
+      <p id="videoTitleText" class="video-title hidden"></p>
+
+      <section id="resultSection" class="result-section hidden">
+        <div id="topDecisionCard" class="top-decision-card">
+          <div class="hero-header-line">
+            <p id="topVerdictLabel" class="top-verdict-label">🔥 WORTH WATCHING</p>
+            <p id="starRatingText" class="star-rating-text"></p>
+          </div>
+          <p id="topVerdictReason" class="top-verdict-reason"></p>
+          <p class="section-title">Why this stands out:</p>
+          <ul id="topReasonList" class="summary-list"></ul>
+        </div>
+        <div id="signalChips" class="signal-chips"></div>
+
+        <details class="insight-card" open>
+          <summary class="section-title">🎯 Best For</summary>
+          <ul id="bestForList" class="summary-list"></ul>
+        </details>
+
+        <details class="insight-card" open>
+          <summary class="section-title">💬 What viewers say</summary>
+          <ul id="viewerInsightsList" class="summary-list"></ul>
+        </details>
+
+        <details class="insight-card" open>
+          <summary class="section-title">⚡ Best Moments</summary>
+          <ul id="keyMomentsList" class="summary-list timeline-list"></ul>
+        </details>
+
+        <details class="insight-card">
+          <summary class="section-title">💡 Key Insights</summary>
+          <ul id="transcriptIntelList" class="summary-list no-bullets"></ul>
+        </details>
+
+        <details class="insight-card" open>
+          <summary class="section-title">⏱ Time Value</summary>
+          <p id="timeValueText" class="verdict-reason"></p>
+        </details>
+
+        <details class="verdict-box insight-card">
+          <summary class="section-title">More Insights</summary>
+          <div id="shouldWatchCard" class="should-watch-card hidden"></div>
+        </details>
+      </section>
+
+      <section class="transcript-section">
+        <button id="transcriptToggleButton" class="transcript-toggle-button" type="button">
+          View raw transcript
+        </button>
+        <div id="transcriptContainer" class="hidden">
+          <div id="transcriptTimeline" class="transcript-timeline hidden"></div>
+          <p id="transcriptPreviewText" class="transcript-preview hidden"></p>
+        </div>
+      </section>
+
+      <p class="helper-text">Open any YouTube video page to get started.</p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

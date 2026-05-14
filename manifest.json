@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Copilot",
+  "description": "A beginner-friendly Chrome extension that analyzes YouTube video pages.",
+  "version": "1.0.0",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api-inference.huggingface.co/*",
+    "https://router.huggingface.co/*"
+  ],
+  "action": {
+    "default_title": "YouTube Copilot",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
